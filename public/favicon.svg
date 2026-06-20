@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <rect width="32" height="32" rx="8" fill="#1B4332"/>
+  <!-- Mountain silhouette in gold -->
+  <path d="M6 24 L14 12 L20 19 L26 11 L30 24 Z" fill="#D4A373" opacity="0.8"/>
+  <!-- Winding road / path in cream -->
+  <path d="M4 26 Q 16 22, 28 26" stroke="#F8F5F0" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <!-- Compass needle or star in the sky -->
+  <polygon points="16,4 18,8 22,8 19,11 20,15 16,13 12,15 13,11 10,8 14,8" fill="#D4A373"/>
+</svg>

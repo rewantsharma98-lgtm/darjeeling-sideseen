@@ -1,0 +1,238 @@
+/* Mobile-first responsive overrides for Darjeeling SideSeen */
+
+/* Ensure images never overflow */
+img, .card-img-wrapper img, .hero-img-main, .banner-img, .safety-img {
+  max-width: 100%;
+  height: auto !important;
+  width: 100%;
+  object-fit: cover;
+  display: block;
+}
+/* Reduce large paddings on small screens */
+.section-padding {
+  padding: 2.25rem 0 !important;
+}
+
+/* Navbar adjustments for mobile */
+.navbar-container {
+  height: 64px !important;
+}
+.main-content {
+  padding-top: 64px !important; /* match navbar */
+}
+
+/* Hero: make image responsive and floating card reposition */
+.hero-grid {
+  grid-template-columns: 1fr !important;
+  gap: 1.25rem !important;
+}
+.hero-img-main {
+  border-radius: 12px !important;
+  max-height: 320px !important;
+  height: auto !important;
+}
+.hero-floating-card {
+  position: static !important;
+  margin-top: -56px !important;
+  display: flex !important;
+  justify-content: center !important;
+  transform: translateY(0) !important;
+}
+
+/* Neutralize negative offsets from component inline styles that cause overflow */
+.hero-floating-card { left: auto !important; }
+.hero-image-container { overflow: hidden !important; }
+.avatar-pile img { margin-right: -6px !important; }
+
+/* Guide card verified badge may use negative right; keep it inside bounds on mobile */
+.verified-badge { right: 6px !important; bottom: 6px !important; }
+
+/* Safety stats margins */
+.safety-stats { margin-left: 0 !important; margin-right: 0 !important; }
+
+/* Cards & grids: single column on narrow screens */
+.grid-cols-3, .grid.grid-cols-3 { grid-template-columns: 1fr !important; }
+.grid-cols-2, .grid.grid-cols-2 { grid-template-columns: 1fr !important; }
+
+/* Sticky sidebars become static on mobile to avoid overflow */
+.booking-sticky-card, .checkout-summary-card, .payment-sidebar, .details-right {
+  position: static !important;
+  top: auto !important;
+  margin-top: 1rem !important;
+}
+
+/* Reduce card padding slightly on small screens */
+.card-premium, .form-card-wrapper, .payment-card-wrapper, .receipt-card {
+  padding: 1rem 1rem !important;
+}
+
+/* Make hero headings scale down */
+h1 { font-size: 1.8rem !important; }
+h2 { font-size: 1.4rem !important; }
+
+/* Buttons full width on small screens */
+.hero-ctas, .submit-row, .guide-actions-bar { width: 100%; }
+.hero-ctas .btn, .submit-row .btn, .guide-actions-bar .btn { width: 100%; }
+
+/* Demo simulator panel reduce size and center on very small screens */
+.demo-simulator-panel {
+  right: 12px !important;
+  left: 12px !important;
+  bottom: 12px !important;
+  max-width: calc(100% - 24px) !important;
+}
+
+/* Prevent horizontal overflow caused by long text */
+.container, .receipt-card, .booking-sticky-card, .checkout-summary-card {
+  word-break: break-word;
+}
+
+/* Specific overrides for pages with fixed heights */
+.details-hero-banner { height: auto !important; }
+.hero-section { padding-bottom: 1.5rem !important; }
+
+/* Remove large hero min-height on mobile to avoid excessive vertical space */
+@media (max-width: 768px) {
+  .hero-section { min-height: auto !important; padding-top: 1.5rem !important; }
+}
+
+  /* ==== Core responsive system (mobile-first) ==== */
+
+  :root {
+    --fs-base: clamp(14px, 1.4vw, 16px);
+    --fs-ui: clamp(12px, 1.2vw, 14px);
+    --fs-h1: clamp(24px, 5.2vw, 36px);
+    --fs-h2: clamp(20px, 3.6vw, 28px);
+    --container-max: 1280px;
+  }
+
+  html, body, #root { overflow-x: hidden; }
+
+  body { font-size: var(--fs-base); }
+
+  /* Container and padding */
+  .container {
+    width: 100%;
+    max-width: var(--container-max);
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .section-padding { padding: 2.25rem 0; }
+
+  /* Headings */
+  h1 { font-size: var(--fs-h1); line-height: 1.05; }
+  h2 { font-size: var(--fs-h2); }
+
+  /* Grid helpers: mobile-first single column, expand on breakpoints */
+  .grid.cols-1, .grid-cols-1 { grid-template-columns: 1fr; }
+  .grid-cols-2, .grid.grid-cols-2 { grid-template-columns: 1fr; }
+  .grid-cols-3, .grid.grid-cols-3 { grid-template-columns: 1fr; }
+
+  @media (min-width: 640px) {
+    .grid-cols-2, .grid.grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  @media (min-width: 1024px) {
+    .grid-cols-3, .grid.grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+
+  /* Navbar compact on mobile */
+  .navbar-container { height: 64px !important; }
+  .main-content { padding-top: 64px !important; }
+
+  /* Hero layout (mobile-first stacking) */
+  .hero-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; align-items: center; }
+  .hero-content { text-align: left; }
+  .hero-img-main { border-radius: 12px; max-height: 320px !important; height: auto !important; }
+  .hero-floating-card { position: relative !important; left: auto !important; margin: 0 auto; transform: none !important; }
+  .hero-badge { display: inline-flex; }
+
+  /* Buttons full width on mobile */
+  .hero-ctas { display: flex; flex-direction: column; gap: 0.75rem; }
+  .hero-ctas .btn { width: 100%; }
+
+  /* Cards: ensure single column and safe padding */
+  .card-premium { padding: 1rem; }
+  .card-premium .card-img-wrapper { aspect-ratio: 16/10; }
+
+  /* Forms & inputs */
+  .form-input, .text-area-input { width: 100% !important; }
+  .submit-row .btn { width: 100%; }
+
+  /* Sidebar and sticky cards become static on mobile */
+  .booking-sticky-card, .checkout-summary-card, .payment-sidebar, .details-right { position: static !important; top: auto !important; margin-top: 1rem !important; }
+
+  /* Demo simulator panel adjustments */
+  .demo-simulator-panel { right: 12px !important; left: 12px !important; bottom: 12px !important; max-width: calc(100% - 24px) !important; }
+
+  /* Prevent text overflow and wrapping issues */
+  .container, .receipt-card, .booking-sticky-card, .checkout-summary-card { word-break: break-word; }
+
+  /* Neutralize negative offsets from component styles that cause overflow */
+  .hero-image-container { overflow: hidden !important; }
+  .avatar-pile img { margin-right: -6px !important; }
+  .verified-badge { right: 6px !important; bottom: 6px !important; }
+  .nav-link.active::after { bottom: -2px !important; }
+
+  /* Specific smaller-viewport tweaks */
+  @media (max-width: 420px) {
+    .section-padding { padding: 1.5rem 0; }
+    h1 { font-size: clamp(20px, 7vw, 28px); }
+    .hero-img-main { max-height: 260px !important; }
+    .hero-ctas { gap: 0.5rem; }
+    .logo-brand { font-size: 1rem; }
+    .logo-sub { display: none; }
+  }
+
+  /* Fix timeline/itinerary vertical lines that used negative bottom offsets */
+  @media (max-width: 768px) {
+    .step-line, .marker-line {
+      bottom: auto !important;
+      top: 28px !important;
+      height: 48px !important;
+    }
+    .mountain-road-container { overflow: hidden !important; }
+  }
+
+  /* Tablet layout: two columns where appropriate */
+  @media (min-width: 768px) {
+    .hero-grid { grid-template-columns: 1.2fr 0.8fr; gap: 2rem; }
+    .hero-ctas { flex-direction: row; }
+    .card-premium { padding: 1.25rem; }
+    .section-padding { padding: 2.5rem 0; }
+    .booking-sticky-card, .checkout-summary-card, .details-right { position: static; }
+  }
+
+  /* Desktop layout: generous spacing and max content width */
+  @media (min-width: 1024px) {
+    .container { padding-left: 2rem; padding-right: 2rem; }
+    .hero-img-main { max-height: 420px !important; }
+    .card-premium { padding: 1.5rem; }
+    .booking-sticky-card { position: sticky; top: 100px; }
+    .grid-cols-3 { gap: 1.5rem; }
+  }
+
+  @media (min-width: 1280px) {
+    .container { max-width: 1280px; }
+    h1 { font-size: clamp(28px, 4.5vw, 40px); }
+  }
+
+  /* Minor utility tweaks to avoid layout shift */
+  .guide-avatar-wrapper { min-width: 52px; min-height: 52px; }
+  .verified-badge { transform: none !important; }
+/* Inputs & form elements full width */
+.form-input, .text-area-input { width: 100% !important; }
+
+/* Minor typography adjustments for smallest viewports */
+@media (max-width: 375px) {
+  h1 { font-size: 1.6rem !important; }
+  .hero-img-main { max-height: 260px !important; }
+  .section-padding { padding: 1.6rem 0 !important; }
+  .btn { padding: 0.6rem 1rem !important; font-size: 0.95rem !important; }
+}
+
+/* Ensure no horizontal scrollbar on very small screens */
+html, body { overflow-x: hidden; }
